@@ -25,7 +25,7 @@ export function openApiCredentials(modal: NgbModal, values: { title?: string; te
   imports: [FormsModule],
   template: `
     <div class="modal-header">
-      <h5 class="modal-title color-modal-title"><em class="feather icon-key"></em>{{ title }}</h5>
+      <h5 class="modal-title color-modal-title"><em class="feather icon-unlock"></em>{{ title }}</h5>
     </div>
     <div class="modal-body">
       <p class="text-muted mb-2">{{ tenantLabel }}</p>
