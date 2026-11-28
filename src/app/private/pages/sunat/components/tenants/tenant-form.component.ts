@@ -165,12 +165,13 @@ function dataBody(m: FormModel): Required<Omit<TenantDataBody, 'motivo'>> {
             <div class="col-md-4">
               <label class="form-label" for="tf-ruc">RUC <span class="erp-required">*</span></label>
               <div class="input-group has-validation">
-                <input id="tf-ruc" class="form-control" name="ruc" [ngModel]="m.ruc" (ngModelChange)="m.ruc = digits($event, 11)" maxlength="11"
-                  inputmode="numeric" autocomplete="off" [readonly]="editing" [class.is-invalid]="!!err('ruc')" placeholder="20512345678" />
+                <input id="tf-ruc" class="form-control" name="ruc" [ngModel]="m.ruc" (ngModelChange)="onRucChange($event)" maxlength="11"
+                  inputmode="numeric" autocomplete="off" [readonly]="editing" [class.is-invalid]="!!err('ruc')" placeholder="20512345678"
+                  (keydown.enter)="$event.preventDefault(); lookup(true)" />
                 @if (!editing) {
-                <button type="button" class="btn btn-outline-primary" (click)="lookup()" [disabled]="lookingUp() || m.ruc.length !== 11"
-                  title="Traer razón social y dirección de SUNAT con el token de consulta global">
-                  @if (lookingUp()) {<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>} @else {<em class="feather icon-search me-1"></em>}Consultar
+                <button type="button" class="btn btn-outline-primary" (click)="lookup(true)" [disabled]="lookingUp() || m.ruc.length !== 11"
+                  title="Buscar en SUNAT" aria-label="Buscar el RUC en SUNAT">
+                  @if (lookingUp()) {<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>} @else {<em class="feather icon-search"></em>}
                 </button>
                 }
                 @if (err('ruc')) {<div class="invalid-feedback">{{ err('ruc') }}</div>}
@@ -178,14 +179,15 @@ function dataBody(m: FormModel): Required<Omit<TenantDataBody, 'motivo'>> {
               @if (lookupMsg(); as lm) {
               <div class="small mt-1" [class.text-success]="lm.ok" [class.text-danger]="!lm.ok">{{ lm.text }}</div>
               } @else if (!editing) {
-              <div class="form-text">11 dígitos (10, 15, 16, 17 o 20). "Consultar" completa la razón social y la dirección.</div>
+              <div class="form-text">Al digitar los 11 números se completan los datos solos; también con Enter o la lupa.</div>
               } @else {
               <div class="form-text">El RUC de una empresa no se puede cambiar.</div>
               }
             </div>
             <div class="col-md-8">
               <label class="form-label" for="tf-rs">Razón social <span class="erp-required">*</span></label>
-              <input id="tf-rs" class="form-control" name="razon_social" [(ngModel)]="m.razon_social" maxlength="255" [class.is-invalid]="!!err('razon_social')"
+              <input id="tf-rs" class="form-control" name="razon_social" [ngModel]="m.razon_social" (ngModelChange)="m.razon_social = $event; clearErr('razon_social')"
+                maxlength="255" [class.is-invalid]="!!err('razon_social')"
                 placeholder="EMPRESA EJEMPLO S.A.C." />
               @if (err('razon_social')) {<div class="invalid-feedback">{{ err('razon_social') }}</div>}
             </div>
@@ -203,7 +205,8 @@ function dataBody(m: FormModel): Required<Omit<TenantDataBody, 'motivo'>> {
           <div class="row g-3">
             <div class="col-12">
               <label class="form-label" for="tf-dir">Dirección fiscal <span class="erp-required">*</span></label>
-              <input id="tf-dir" class="form-control" name="direccion" [(ngModel)]="m.direccion" maxlength="500" [class.is-invalid]="!!err('direccion')"
+              <input id="tf-dir" class="form-control" name="direccion" [ngModel]="m.direccion" (ngModelChange)="m.direccion = $event; clearErr('direccion')"
+                maxlength="500" [class.is-invalid]="!!err('direccion')"
                 placeholder="AV. AREQUIPA 1234, SAN ISIDRO" />
               @if (err('direccion')) {<div class="invalid-feedback">{{ err('direccion') }}</div>}
             </div>
@@ -533,11 +536,23 @@ export class TenantFormComponent implements OnInit {
     this.m.cuentas.push({ banco: '', tipo_cuenta: '', moneda: 'PEN', numero: '', cci: '', titular: '' });
   }
 
+  /** Quita el error de un campo en cuanto se corrige (o lo llena "Consultar"): no queda en rojo con un dato válido. */
+  clearErr(...keys: string[]): void {
+    const current = this.errors();
+    if (!keys.some((k) => k in current)) {
+      return;
+    }
+    const rest = { ...current };
+    keys.forEach((k) => delete rest[k]);
+    this.setErrors(rest);
+  }
+
   onUbigeo(choice: UbigeoChoice | null): void {
     if (!choice) {
       this.m.ubigeo = '';
       return;
     }
+    this.clearErr('ubigeo', 'departamento', 'provincia', 'distrito');
     this.m.ubigeo = choice.ubigeo;
     if (choice.departamento || choice.provincia || choice.distrito) {
       this.m.departamento = choice.departamento;
@@ -546,13 +561,32 @@ export class TenantFormComponent implements OnInit {
     }
   }
 
-  /** Autocompletar con `GET tenants/ruc-lookup` (solo al pulsar "Consultar"). */
-  lookup(): void {
+  /** Último RUC consultado: escribir o salir del campo no repite una consulta ya hecha; Enter y la lupa sí. */
+  private lastLookup = '';
+
+  /** Al digitar el RUC (11 números) la búsqueda sale sola. */
+  onRucChange(value: string): void {
+    this.m.ruc = this.digits(value, 11);
+    this.clearErr('ruc');
+    if (this.m.ruc.length < 11) {
+      this.lookupMsg.set(null);
+    }
+    if (!this.editing && this.m.ruc.length === 11) {
+      this.lookup(false);
+    }
+  }
+
+  /** Autocompletar con `GET tenants/ruc-lookup`: al digitar los 11 números, con Enter o con la lupa (`force` = repite el mismo RUC). */
+  lookup(force = false): void {
+    if (this.editing || this.lookingUp() || this.m.ruc.length !== 11 || (!force && this.m.ruc === this.lastLookup)) {
+      return;
+    }
     const local = rucError(this.m.ruc);
     if (local) {
       this.setErrors({ ...this.errors(), ruc: local });
       return;
     }
+    this.lastLookup = this.m.ruc;
     this.lookingUp.set(true);
     this.lookupMsg.set(null);
     this.admin.rucLookup(this.m.ruc).subscribe({
@@ -565,11 +599,22 @@ export class TenantFormComponent implements OnInit {
           if (d.direccion) {
             this.m.direccion = d.direccion;
           }
+          // Con ubigeo del proveedor, los tres selectores se eligen solos (el componente sigue a `m.ubigeo`).
+          const located = /^\d{6}$/.test(text(d.ubigeo));
+          if (located) {
+            this.m.ubigeo = text(d.ubigeo);
+            this.m.departamento = text(d.departamento);
+            this.m.provincia = text(d.provincia);
+            this.m.distrito = text(d.distrito);
+          }
           const state = [d.estado, d.condicion].filter(Boolean).join(' / ');
-          this.lookupMsg.set({ ok: true, text: `${d.razon_social || 'Encontrado'}${state ? ` · ${state}` : ''}. Revise la dirección y elija el ubigeo.` });
-          const rest = { ...this.errors() };
-          delete rest['ruc'];
-          this.setErrors(rest);
+          this.lookupMsg.set({
+            ok: true,
+            text: `${d.razon_social || 'Encontrado'}${state ? ` · ${state}` : ''}. ${located ? 'Revise la dirección.' : 'Revise la dirección y elija el departamento, la provincia y el distrito.'}`
+          });
+          // Lo que la consulta llenó ya no está mal: se quita su error.
+          this.clearErr('ruc', ...(d.razon_social ? ['razon_social'] : []), ...(d.direccion ? ['direccion'] : []),
+            ...(located ? ['ubigeo', 'departamento', 'provincia', 'distrito'] : []));
         } else {
           this.lookupMsg.set({ ok: false, text: serverMessages(resp, 'No se encontró información del RUC. Completa los datos a mano.') });
         }

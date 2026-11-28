@@ -134,6 +134,11 @@ export interface RucLookupResult {
   estado?: string;
   condicion?: string;
   source?: string;
+  /** Solo si el proveedor los trae (el ubigeo, de 6 dígitos): eligen la ubicación sola. */
+  ubigeo?: string;
+  departamento?: string;
+  provincia?: string;
+  distrito?: string;
 }
 
 /** `data` de `POST tenants/{id}/logo`. */
