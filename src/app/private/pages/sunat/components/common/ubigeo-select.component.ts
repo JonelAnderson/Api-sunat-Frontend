@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UbigeoChoice, UbigeoItem } from '../../models/tenant-admin.models';
 import { UbigeoService } from '../../services/tenant-admin.service';
@@ -78,6 +78,30 @@ export class UbigeoSelectComponent implements OnInit {
   readonly manual = signal(false);
   readonly manualValue = signal('');
   readonly loadError = signal('');
+
+  constructor() {
+    // Si el formulario cambia el ubigeo desde afuera (p. ej. al consultar un RUC), las listas lo siguen.
+    effect(() => {
+      const v = (this.value() ?? '').trim();
+      untracked(() => this.follow(v));
+    });
+  }
+
+  /** Muestra un ubigeo puesto desde afuera; el que el propio componente emitió ya está elegido y no se toca. */
+  private follow(v: string): void {
+    if (!/^\d{6}$/.test(v) || v === this.district()) {
+      return;
+    }
+    this.manualValue.set(v);
+    this.region.set(v.substring(0, 2));
+    this.province.set(v.substring(0, 4));
+    this.district.set(v);
+    this.provinces.set([]);
+    this.districts.set([]);
+    if (this.regions().length) {
+      this.loadProvinces(this.region(), true);
+    }
+  }
 
   ngOnInit(): void {
     const v = (this.value() ?? '').trim();
