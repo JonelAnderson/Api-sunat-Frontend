@@ -25,7 +25,7 @@ function sameAsPassword(group: AbstractControl): ValidationErrors | null {
   imports: [SharedModule, PasswordRequirementsComponent],
   template: `
     <div class="modal-header">
-      <h5 class="modal-title color-modal-title"><em class="feather icon-key"></em>Contraseña temporal</h5>
+      <h5 class="modal-title color-modal-title"><em class="feather icon-unlock"></em>Contraseña temporal</h5>
       <button type="button" class="btn-close" aria-label="Cerrar" (click)="activeModal.dismiss()"></button>
     </div>
     <div class="modal-body">

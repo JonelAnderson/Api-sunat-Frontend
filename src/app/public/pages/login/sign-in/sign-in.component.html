@@ -126,7 +126,7 @@
             }
           </button>
           <button type="button" class="btn btn-link btn-sm erp-auth__link" [disabled]="isLoading()" (click)="toggleRecoveryCode()">
-            <em class="feather me-1" [ngClass]="useRecoveryCode() ? 'icon-smartphone' : 'icon-key'" aria-hidden="true"></em>
+            <em class="feather me-1" [ngClass]="useRecoveryCode() ? 'icon-smartphone' : 'icon-unlock'" aria-hidden="true"></em>
             {{ useRecoveryCode() ? 'Usar el código de la app' : 'Usar un código de recuperación' }}
           </button>
           <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="isLoading()"

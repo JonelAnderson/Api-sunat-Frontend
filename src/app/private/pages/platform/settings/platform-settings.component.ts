@@ -108,7 +108,7 @@ const SOURCE_NAMES: Record<string, string> = {
             </section>
 
             <section class="erp-form-section mb-0">
-              <h6 class="erp-form-section__title"><em class="feather icon-key"></em>Token de consulta RUC / DNI</h6>
+              <h6 class="erp-form-section__title"><em class="feather icon-unlock"></em>Token de consulta RUC / DNI</h6>
               <div class="erp-doc__grid mb-3">
                 <div><span class="erp-doc__label">Estado</span>
                   <span class="badge" [ngClass]="s.lookupToken.configured ? 'badge-light-success' : 'badge-light-secondary'">{{ s.lookupToken.configured ? 'CONFIGURADO' : 'SIN TOKEN' }}</span></div>
