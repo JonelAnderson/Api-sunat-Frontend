@@ -161,9 +161,29 @@
 
 .erp-auth__logo {
   display: block;
+  width: 20rem;
   max-width: 100%;
   height: auto;
-  margin: 0 auto 1.75rem;
+  margin: 0 auto 0.5rem;
+}
+
+// Nombre del servicio bajo el logo (la marca es SISCOMAX 360; cambia solo el servicio).
+.erp-auth__product {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b6b83;
+}
+
+// Logo con texto blanco en el panel de marca (izquierda, sobre el azul).
+.erp-auth__brand-logo {
+  display: block;
+  width: 26rem;
+  max-width: 100%;
+  height: auto;
 }
 
 .erp-auth__step-icon {

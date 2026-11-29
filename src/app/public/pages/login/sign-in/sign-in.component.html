@@ -4,7 +4,7 @@
     <span class="erp-auth__orb erp-auth__orb--1"></span>
     <span class="erp-auth__orb erp-auth__orb--2"></span>
     <div class="erp-auth__brand-inner">
-      <span class="erp-auth__mark"><em class="feather icon-server"></em></span>
+      <img src="assets/images/logos/logo_blanco.svg" alt="SISCOMAX 360" class="erp-auth__brand-logo" />
       <p class="erp-auth__headline">Panel API SUNAT</p>
       <span class="erp-auth__bar"></span>
       <p class="erp-auth__lead">Administración interna de todas las empresas emisoras de la API de facturación electrónica.</p>
@@ -20,12 +20,13 @@
   <!-- Formulario -->
   <main class="erp-auth__panel">
     <div class="erp-auth__card" [class.erp-auth__card--wide]="stage() === 'setup'">
-      <!-- <img src="assets/images/logo-dark.png" alt="logo" class="erp-auth__logo" /> -->
+      <img src="assets/images/logos/logo_sin_fondo.svg" alt="SISCOMAX 360" class="erp-auth__logo" width="280" />
+      <p class="erp-auth__product">Panel API SUNAT</p>
 
       @switch (stage()) {
       @case ('credentials') {
       <form (ngSubmit)="login()" [formGroup]="authForm" novalidate autocomplete="off">
-        <p class="erp-auth__eyebrow">Bienvenido</p>
+        <!-- <p class="erp-auth__eyebrow">Bienvenido</p> -->
         <h1 class="erp-auth__title">Iniciar sesión</h1>
         <p class="erp-auth__subtitle">Ingrese su correo y contraseña de administrador.</p>
 
