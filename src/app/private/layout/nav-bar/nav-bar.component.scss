@@ -1,0 +1,8 @@
+// La cabecera mide 70 px: el logo es 3:1, así que 56 px de alto (≈168 px de ancho) lo hace legible.
+.brand-logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
