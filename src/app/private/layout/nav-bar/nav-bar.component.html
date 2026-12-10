@@ -4,14 +4,14 @@
   </div>
 } @else {
   <div class="m-header">
-    <a href="javascript:" class="mobile-menu" id="mobile-collapse" title="Click to Menu Collapse" (click)="navCollapse()"><span></span></a>
-    <a href="javascript:" class="header-mobile-collapse" id="mobile-collapse1" (click)="navCollapseMob()">
+    <a href="#" class="mobile-menu" id="mobile-collapse" title="Click to Menu Collapse" (click)="navCollapse()"><span></span></a>
+    <a href="#" class="header-mobile-collapse" id="mobile-collapse1" (click)="navCollapseMob()">
       <em class="feather icon-menu"></em>
     </a>
     <a [routerLink]="['/private/home']" class="b-brand">
       <img src="assets/images/logos/logo_blanco.svg" alt="SISCOMAX 360" class="brand-logo" />
     </a>
-    <a class="mob-toggler" [ngClass]="{ on: this.menuClass }" href="javascript:" (click)="toggleMobOption()">
+    <a class="mob-toggler" [ngClass]="{ on: this.menuClass }" href="#" (click)="toggleMobOption()">
       <em class="feather icon-more-vertical"></em>
     </a>
   </div>
@@ -22,14 +22,14 @@
 }
 <ng-template #mainHeader>
   <div class="m-header">
-    <a href="javascript:" class="mobile-menu" id="mobile-collapse" title="Click to Menu Collapse" (click)="navCollapse()"><span></span></a>
-    <a href="javascript:" class="header-mobile-collapse" id="mobile-collapse1" (click)="this.NavCollapsedMob.emit()">
+    <a href="#" class="mobile-menu" id="mobile-collapse" title="Click to Menu Collapse" (click)="navCollapse()"><span></span></a>
+    <a href="#" class="header-mobile-collapse" id="mobile-collapse1" (click)="this.NavCollapsedMob.emit()">
       <em class="feather icon-menu"></em>
     </a>
     <a [routerLink]="['/private/home']" class="b-brand">
       <img src="assets/images/logos/logo_blanco.svg" alt="SISCOMAX 360" class="brand-logo" />
     </a>
-    <a class="mob-toggler" [ngClass]="{ on: this.menuClass }" href="javascript:" (click)="toggleMobOption()">
+    <a class="mob-toggler" [ngClass]="{ on: this.menuClass }" href="#" (click)="toggleMobOption()">
       <em class="feather icon-more-vertical"></em>
     </a>
   </div>

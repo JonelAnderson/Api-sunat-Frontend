@@ -6,7 +6,7 @@
       class="nav-item pcoded-hasmenu"
       [routerLinkActive]="['active']"
     >
-      <a [routerLinkActive]="['active']" href="javascript:" class="nav-link" >
+      <a [routerLinkActive]="['active']" href="#" class="nav-link" >
         <ng-container *ngTemplateOutlet="itemContent"></ng-container>
       </a>
       <ng-container *ngTemplateOutlet="subMenuContent"></ng-container>
@@ -20,7 +20,7 @@
     >
       <a
         [routerLinkActive]="['active']"
-        href="javascript:"
+        href="#"
         class="nav-link"
         (click)="navCollapse($event)"
       >

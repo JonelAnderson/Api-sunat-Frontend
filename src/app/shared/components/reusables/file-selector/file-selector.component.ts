@@ -1,3 +1,4 @@
+import { dataUrlToBlob } from '@shared/utils/data-url';
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, SimpleChanges } from '@angular/core';
 import { FileUploadControl, FileUploadModule, FileUploadValidators } from '@iplab/ngx-file-upload';
 import { ShortenFilenamePipe } from '@shared/pipes/shorten-filename.pipe';
@@ -125,7 +126,7 @@ export class FileSelectorComponent  implements OnInit, OnDestroy {
             this.uploadedFile.next(resizedImage.data);
             
             // Convert Base64 back to Blob/File for upload
-            const blob = await (await fetch(resizedImage.data)).blob();
+            const blob = dataUrlToBlob(resizedImage.data);
             const compressedFile = new File([blob], file.name, { type: file.type });
 
             // Emitir el archivo comprimido
