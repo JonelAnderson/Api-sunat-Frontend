@@ -22,7 +22,7 @@
 }
 @if (this.gradientConfig['layout'] === 'horizontal') {
   <div #navbarWrapper class="navbar-content sidenav-horizontal" id="layout-sidenav">
-    <a href="javascript:" class="sidenav-horizontal-prev" [ngClass]="prevDisabled" (click)="scrollMinus()"></a>
+    <a href="#" class="sidenav-horizontal-prev" [ngClass]="prevDisabled" (click)="scrollMinus()"></a>
     <div class="sidenav-horizontal-wrapper">
       <ul
         #navbarContent
@@ -38,6 +38,6 @@
         }
       </ul>
     </div>
-    <a href="javascript:" class="sidenav-horizontal-next" [ngClass]="nextDisabled" (click)="scrollPlus()"></a>
+    <a href="#" class="sidenav-horizontal-next" [ngClass]="nextDisabled" (click)="scrollPlus()"></a>
   </div>
 }

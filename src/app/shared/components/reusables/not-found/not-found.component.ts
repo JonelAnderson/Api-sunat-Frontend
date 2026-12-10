@@ -8,6 +8,10 @@ import { Router } from '@angular/router';
 })
 export class NotFoundComponent {
   constructor(private _router: Router) {}
+  goBack(): void {
+    window.history.back();
+  }
+
   goToPage(path: string): void {
     this._router.navigateByUrl(path);
   }
